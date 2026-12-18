@@ -14,7 +14,7 @@ Consider three hubs and any number of peripherals, each with a single exit to a 
 
 In particular the second part allows any number of merges at one hub and one at each other hub, at **all** rates. Neither part bounds the number of vertices or the cycle rank.
 
-The proof uses exact cone computations. The factor three is sharp for the particular local conditions we use for part 1, not asserted sharp for the theorem. Section 16 gives another family with unbounded flow ratio. General all-merge rates remain open here.
+The proof uses exact cone computations. The factor three is sharp for the particular local conditions we use for part 1, not asserted sharp for the theorem. Sections 16–19 allow an unbounded ratio, in particular at equal reverse flows with arbitrary slot shares. General all-merge rates remain open here.
 
 \newpage
 
@@ -349,12 +349,73 @@ The program **orbit.py** enumerates the 180 rooted trees across the nine roots a
 
 \newpage
 
-# 17. Reproduction and scope
+# 17. Equal reverse flows
 
-Run **python3 -B current/verify.py** and **python3 -B current/orbit.py** from the repository root (Python 3.10 or later, standard library). This is the finite component of the proof, not a checker for arbitrary solutions of PC-90325.
+**Further theorem.** The two conditions of §1 can be supplemented by a third, independent of the slot shares:
+$$
+                       x_0=x_1=x_2.
+$$
+In particular the ratio of the larger core flow to the smaller may be arbitrarily large, with completely different route splits across the three groups. This is a condition on the **reduced flows**, not symmetry of the graph or rates.
+
+Normalize the common smaller flow to one, which does not change the target. By part 1 we need only the case where each larger flow is $c=3+y$ with $y\ge0$. By §4 it suffices to consider two slots per group. If a reduced group has just one, duplicate the slot and allocate a positive fraction of each entrance flow to the duplicate. Let this fraction tend to zero. On original roots, the duplicate has a forced exit and the probability of using either new entrance tends to zero. Take a subsequential limit in the finite family simplex. Restrict the positive-mass families to the original roots and delete the duplicate. They are exposed, since competing trees can be extended with the same forced exit.
+
+Independently at each $i$, order slots as in §9 so $r_i\ge s_i$, now using the group index on the two slot-zero shares. Put
+$$
+ d_i=1+u_i+v_i,\qquad r_i=(u_i+v_i)/d_i,\quad s_i=u_i/d_i.
+$$
+This covers the required shares by $u_i=s_i/(1-r_i)$ and $v_i=(r_i-s_i)/(1-r_i)$. For the two slots in group $i$ define
+$$
+ (a_{i0},a_{i1})=c(u_i+v_i,1),\qquad
+ (b_{i0},b_{i1})=(u_i,1+v_i).
+$$
+These are entrance flows multiplied by $d_i$. Write $f_l=a_l+b_l$ for each of the six slots, using a single index $l$ for the pair of group and slot.
+
+\newpage
+
+# 18. The polynomial matrix
+
+Work with entrance arcs only, since exit indicators are fixed by the root. Take hub roots first in cyclic order, then slot roots by group and slot. In this certificate the twelve entrance columns are ordered by group, then **source**, then slot. Use $j=i+1$ before $k=i-1$ at target $i$.
+
+The hub sum is $Z_*=1+c+c^2$. For entrance $e$ in group $i$, let $G_{me}=Z_*d_i P_{me}$ at hub root $m$. From the two masses in each direction in §7, in order $m=i,j,k$:
+
+- for the $j$ source multiply $(c+c^2,0,c^2)$ by $u_i+v_i$ or 1 in slot 0 or 1 respectively;
+- for the $k$ source multiply $(1+c,1,0)$ by $u_i$ or $1+v_i$ respectively.
+
+At a slot root $l$ in group $i$ write $e_j,e_k$ for its two entering arcs. By §3 the row of $P$ there is
+$$
+        \frac{a_l(P_j+\mathbf e_{e_j})+
+              b_l(P_k+\mathbf e_{e_k})}{f_l},
+$$
+with $\mathbf e$ the unit row in the indicated column. Hence scaling $(1,P)$ by
+$$
+               D_*= Z_* \prod_i d_i \prod_l f_l
+$$
+gives a polynomial matrix with a mass coordinate. Its variables are the three $u_i$, three $v_i$ and $y$. Degrees in each slot parameter are at most three and in $y$ at most eight: a row entry uses at most one hub share denominator and one mark denominator, canceling the corresponding factors before expansion.
+
+\newpage
+
+# 19. Coefficient certificate
+
+For a monomial, take the vector of its coefficients in $D_*(1,P)$. We verify that each vector is a nonnegative combination of the corresponding $(1,F)$ for the entrance indicators $F$ of exposed families. Multiplying by the nonnegative monomials, summing and dividing by $D_*>0$ proves the further theorem.
+
+**triangle.py** generates the polynomials of §18 and checks **triangle.json**. The first list contains 874 integer score vectors in §18 order. Exit scores are zero. Use the strict winner at each root, verified over the original trees. The second list contains triples:
+
+1. exponents in order $u_0,u_1,u_2,v_0,v_1,v_2,y$;
+2. a positive integer denominator;
+3. pairs of zero-based score index and positive numerator.
+
+Compare after multiplying through by the denominator. Rotate the groups by 0, 1 and 2 steps, including in the exponents, roots and columns. Rotating a strict score works by relabelling; repeated coverage of a monomial only needs one of the verified combinations. All nonzero coefficient vectors must be covered. There are 1386 representative records with 23924 weights, covering 4032 monomials: 512 at each degree 0 through 5 in $y$, then 485, 350 and 125. The code packs each exponent in four bits; §18 prevents carries.
+
+**Cross-check.** Using a different tree enumeration and polynomial arithmetic, **rotation.py** multiplies actual tree weights after a common rescaling at all three hub tails. It recovers the nine scaled masses and 108 polynomials by exact division, checks all 23598 rotated root maxima and rejects 100 mass transfers. This argument needs no symmetry of the slot data. $\square$
+
+\newpage
+
+# 20. Reproduction and scope
+
+Run **python3 -B current/verify.py**, **python3 -B current/orbit.py** and **python3 -B current/triangle.py** from the repository root (Python 3.10 or later, standard library). This is the finite component of the proof, not a checker for arbitrary solutions of PC-90325.
 
 **Other checks.** A separate enumeration in slack coordinates gives the same two sets of rays on the generated rows. Symbolic cancellation and exact interpolation check 111 target and transformation entries. Controls reject 64 negative polynomials. Direct enumeration on three nine-state and three seven-state examples checks all 738 rooted arc marginals including forced exits, comparing all trees to one integer score per draw. A numerical optimizer proposes supports only; masses are solved and checked exactly. All three tests replacing the singleton rule on $R$ by the unconditioned flow fraction fail as expected. A second enumeration checks §16 by all 810 coefficients and rejects ten damaged certificates. These programs share some routines and are not formalizations.
 
-**Context.** [Fancher and Horowitz](https://arxiv.org/abs/2607.12096v1), Eqs. (5)–(8) and supplement; [Hu, FormalChem](https://doi.org/10.5281/zenodo.25106436), including the [manuscript on detailed balance](https://github.com/FormalChem/FormalChem-Research/blob/1687d82cdfca41ea36f9e0ef6fcdf8a537ebd882/manuscripts/fancher-horowitz-tur-arxiv/main.tex#L382-L388); [Titov](https://github.com/OpenRSI-Foundation/physics-commons/issues/3137) on two branching vertices. Here there are three hubs and no assumption of detailed balance, even after reduction to the triangle. For the two-slot reduction and the strict comparisons, compare the papers in §2, respectively §§12–13 and §§9–10. The new part is the coupling for nonzero current and its two cone tests.
+**Context.** [Fancher and Horowitz](https://arxiv.org/abs/2607.12096v1), Eqs. (5)–(8) and supplement; [Hu, FormalChem](https://doi.org/10.5281/zenodo.25106436), including the [manuscript on detailed balance](https://github.com/FormalChem/FormalChem-Research/blob/1687d82cdfca41ea36f9e0ef6fcdf8a537ebd882/manuscripts/fancher-horowitz-tur-arxiv/main.tex#L382-L388); [Titov](https://github.com/OpenRSI-Foundation/physics-commons/issues/3137) on two branching vertices. No detailed balance, even on the core, is assumed. For the two-slot reduction and the strict comparisons, compare the papers in §2, respectively §§12–13 and §§9–10. Here we couple the choices at nonzero current.
 
 Equal contributions. See the accompanying guide for software and licensing.

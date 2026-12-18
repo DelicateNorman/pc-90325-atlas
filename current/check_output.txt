@@ -28,3 +28,12 @@ uncorrected singleton choices rejected 3
 python3 -B current/cross.py
 independent rooted coefficients 810
 damaged orbit certificates rejected 10
+
+python3 -B current/triangle.py
+scores, representatives, weights, terms: 874 1386 23924 4032
+degree census: [(0, 512), (1, 512), (2, 512), (3, 512), (4, 512), (5, 512), (6, 485), (7, 350), (8, 125)]
+
+python3 -B current/rotation.py
+direct tree products: 9 masses, 108 polynomials
+independent rotated maxima 23598
+mass transfers rejected 100

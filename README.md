@@ -12,7 +12,7 @@ The following papers are successive stages. Shorter lists of outstanding tests s
 
 ## All merges with a circulating current
 
-[17-page paper](current/proof.pdf) · [Guide](current/README.md) · [Output](current/check_output.txt). A common law exists when the larger of the two core flows on every pair is at most three times the smaller. It also exists at arbitrary core flows when at least two groups each have constant incoming proportions. The factor three is sharp for the local construction; §16 goes beyond it with an exact nine-state example for arbitrary current. Run `python3 -B current/verify.py` and `python3 -B current/orbit.py` separately. General rates remain open here.
+[20-page paper](current/proof.pdf) · [Guide](current/README.md) · [Output](current/check_output.txt). A common law exists when the larger of the two core flows on every pair is at most three times the smaller. It also exists at arbitrary core flows when at least two groups each have constant incoming proportions. The factor three is sharp for the local construction; §§17–19 allow arbitrary current and independent slot shares at any size when all three reverse flows coincide. Run `python3 -B current/verify.py`, `python3 -B current/orbit.py` and `python3 -B current/triangle.py` separately. General rates remain open here.
 
 ## Uniqueness at three branching vertices and reversible core rates
 
