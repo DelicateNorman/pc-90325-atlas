@@ -1,6 +1,12 @@
-# Stationary Markov response through six states · PC-90325
+# Stationary Markov response through cycle rank five · PC-90325
 
 Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), solvers, 50% each: supervision and computing resources.
+
+**New result.** [Fourteen-page proof](five/proof.pdf) · [Full reproduction instructions](five/README.md) · [Integer verifier](five/check5.py) · [Output](five/check_output.txt). The last Wagner test, **557**, is proved. At any size and arc cycle rank at most five, every fixed drive has a law over simultaneously exposed families. Theorem 2 also allows any number of blocks in the underlying simple graph, each with cycle rank at most five or at most six vertices of degree at least three within the block. This includes all six-state networks. The general problem remains open here.
+
+The following papers are successive stages. Shorter lists of outstanding tests supersede longer ones; the last paper above completes the rank-five proof. The separate rate criteria for a law working across drives still apply.
+
+## Through six states
 
 [Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90325) · [16-page proof](proof.pdf) · [All 200 types](index.txt) · [Sources](sources.md) · [Research log](log.md)
 
@@ -32,9 +38,9 @@ We cover all 100 previously unresolved types in [Titov's table](https://github.c
 
 [Ten-page paper and diagram](switch/proof.pdf) · [Guide](switch/README.md) · [Output](switch/check_output.txt). Switching between quadratic identities according to the flow proves the fixed-drive statement on 548, which also gives 317 and 331 by splitting. This reduces the tests to 554 and 557. Run `python3 -B switch/checks.py` after the nine earlier checks.
 
-## One test at cycle rank five
+## One-test stage at cycle rank five
 
-[Twelve-page paper and graphs](one/proof.pdf) · [Guide](one/README.md) · [Output](one/check_output.txt). On 554 the fixed-drive claim holds at all positive rates. Equation (1) also classifies exactly which rates allow one law for all drives. C through cycle rank five is equivalent to C on **557** alone, open here. The possible subdivision types also include 321 and 323. Run `python3 -B one/check1.py` after the ten earlier checks.
+[Twelve-page paper and graphs](one/proof.pdf) · [Guide](one/README.md) · [Output](one/check_output.txt). On 554 the fixed-drive claim holds at all positive rates. Equation (1) also classifies exactly which rates allow one law for all drives. This stage reduced C through cycle rank five to **557** alone, now resolved in the [last paper](five/proof.pdf). Run `python3 -B one/check1.py` after the ten earlier checks, then `python3 -B five/check5.py`.
 
 ## Required computation
 
