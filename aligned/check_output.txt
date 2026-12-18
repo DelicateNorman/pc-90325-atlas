@@ -1,0 +1,23 @@
+python3 -B aligned/verify.py
+0 0 575 2640
+0 1 587 2687
+1 0 587 2686
+1 1 575 2660
+trees [16, 8, 8, 8, 8, 16, 16] {'checks': 336, 'scores': 124, 'summands': 10673, 'terms': 2324}
+
+python3 -B aligned/audit.py
+coefficient checks 48804 same-mass changes rejected 496
+
+python3 -B aligned/controls.py
+inverse tests {(0, 0): 14, (0, 1): 5, (1, 0): 12, (1, 1): 13} drive tests 528
+primary rejections 8 {'marginal': 1, 'mass': 1, 'maximum': 1, 'scale': 1, 'scores': 1, 'term': 1, 'weight': 2}
+
+python3 -B aligned/six.py
+families 2240 totals 108 unique and exposed 13
+dimension 10 rays 23 terms 40 on unique {0: 11, 1: 2}
+example -396 55080
+
+python3 -B aligned/audit_six.py
+full totals unique 13 dual slacks 23
+cofactor entries 54 monomials 40 sign tests [1/650, 0, -11/1530]
+distinct-type supports checked 34
