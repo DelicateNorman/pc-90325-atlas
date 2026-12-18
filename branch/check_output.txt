@@ -1,0 +1,30 @@
+python3 -B branch/verify.py
+3 {'classes': 5, 'families': 37, 'totals': 27, 'trees': 25, 'unique': 19}
+4 {'classes': 13, 'families': 942, 'totals': 299, 'trees': 140, 'unique': 101}
+5 {'classes': 15, 'families': 51344, 'totals': 3503, 'trees': 364, 'unique': 369}
+6 {'classes': 7, 'families': 1854040, 'totals': 16330, 'trees': 321, 'unique': 473}
+total {'classes': 40, 'families': 1906363, 'totals': 20159, 'trees': 850, 'unique': 962}
+
+python3 -B branch/audit.py
+labelled 198 classes 40 {'families': 1906363, 'totals': 20159, 'unique': 962}
+example 8 13 2414 41
+example 9 15 13659 146
+example 7 13 845 82
+example 7 14 1362 72
+example 7 12 2170 60
+example 7 15 5495 242
+{'challenger': 9, 'lifted': 643, 'middle': 12, 'return': 1823}
+
+python3 -B branch/controls.py
+(1, 1, 1) 5832 162 14
+(2, 1, 1) 1179648 3493 70
+(2, 2, 1) 506250000 88896 336
+(3, 1, 1) 150000000 56472 252
+(2, 2, 2) 330225942528 2494368 1568
+rejected 119 {'graph': 1, 'tie': 38, 'unique set': 80}
+
+python3 -B branch/balance.py
+3 9 18 3 432 180 162
+3 7 16 3 164 120 112
+4 8 18 8 168 168 144
+5 9 20 9 289 448 180

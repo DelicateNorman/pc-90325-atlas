@@ -10,6 +10,10 @@ Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), solvers, 50% ea
 
 The following papers are successive stages. Shorter lists of outstanding tests supersede longer ones; the last paper above completes the rank-five proof. The separate rate criteria for a law working across drives still apply.
 
+## Uniqueness at three branching vertices and reversible core rates
+
+[Sixteen-page paper](branch/proof.pdf) · [Guide](branch/README.md) · [Integer check](branch/verify.py) · [Output](branch/check_output.txt). At any size, with at most three vertices having multiple successors, all uniquely constructable families are exposed. We count them for all-merge three-hub graphs. We also prove a common law at reversible core rates; see §§11–15 for the precise hypotheses on shared routes. Run `python3 -B branch/verify.py` separately. The all-merge problem at unrestricted rates remains open here.
+
 ## Through six states
 
 [Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90325) · [16-page proof](proof.pdf) · [All 200 types](index.txt) · [Sources](sources.md) · [Research log](log.md)
