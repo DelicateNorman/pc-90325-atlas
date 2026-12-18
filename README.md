@@ -20,6 +20,10 @@ We cover all 100 previously unresolved types in [Titov's table](https://github.c
 
 [Seven-page paper with diagrams](wagner/proof.pdf) · [Guide](wagner/README.md) · [Remaining tests](wagner/check_output.txt). Of the preceding nine, 286, 488 and 534 are now proved. Splitting also gives 349. All six remaining tests have the same undirected graph. C through rank five is equivalent to C on these six. On the three new direct cases we exhibit positive rates where the law cannot be chosen independently of the drive. Run `python3 -B wagner/checkw.py` after the five earlier checks.
 
+## Four remaining tests and the three-square criterion
+
+[Paper and diagrams](minor/proof.pdf) · [Guide](minor/README.md) · [Output](minor/check_output.txt). The new separator argument proves 531 and 533. The only tests still needed at rank five are 535, 548, 554 and 557. We separately classify all 27 strong Wagner orientations for **one law at each set of rates working for all drives**. Exactly those with three directed squares have that universal property. See the guide for the extension under edge replacements. Run `python3 -B minor/checkm.py` and `python3 -B minor/common.py` after the six preceding checks.
+
 ## Required computation
 
 Use Python 3.10 or later, standard library with lzma, from the release root. Tested on Python 3.12.3. Run all three commands:

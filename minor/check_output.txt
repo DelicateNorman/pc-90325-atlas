@@ -1,0 +1,44 @@
+531 {'active': 6, 'coefficients': 170, 'edge pairs': 13861, 'edges': 166, 'mode 1': 57, 'mode 5': 15, 'rays': 185, 'scalar': 163, 'sos': 45}
+533 {'active': 1, 'coefficients': 170, 'edge pairs': 496, 'edges': 31, 'mode 1': 5, 'mode 6': 1, 'rays': 72, 'scalar': 30, 'sos': 15}
+remaining [535, 548, 554, 557]
+
+directed square counts {0: 2, 1: 13, 2: 10, 3: 2}
+538 cycles ['0153', '2476', '3765']
+556 cycles ['0153', '2476', '3765']
+538 common {'linear': 189, 'special': 0, 'groups': 0, 'leaves': 1, 'group cells': 1, 'group': 1}
+556 common {'facets': 255, 'span': 376, 'cells': 2, 'direct': 496, 'sos': 14, 'matrix': 1}
+531 unique 40 gap -59/132132
+532 unique 35 gap -13/5544
+533 unique 40 gap -1/630
+534 unique 43 gap -1/154000
+535 unique 40 gap -1/462
+536 unique 36 gap -1/1680
+537 unique 32 gap -1/288
+539 unique 32 gap -1/760
+540 unique 34 gap -11/7980
+541 unique 42 gap -203/868626
+542 unique 33 gap -1/360
+543 unique 37 gap -1/364
+544 unique 35 gap -3767/1795794
+545 unique 31 gap -131/55440
+546 unique 37 gap -1/1176
+547 unique 33 gap -35/57684
+548 unique 40 gap -1/1053
+549 unique 31 gap -121/23660
+550 unique 31 gap -1/1920
+551 unique 33 gap -1/270
+552 unique 37 gap -1/296
+553 unique 33 gap -1/504
+554 unique 46 gap -1/1176
+555 unique 38 gap -1/4290
+557 unique 43 gap -1/620
+25 negative cases {'families': 67180320, 'totals': 41546, 'unique': 912}
+
+531 {'adjacencies checked': 1104, 'maxima': 320, 'minors': 8, 'pairs': 13861, 'products': 72, 'square tests': 39, 'terms': 170}
+533 {'adjacencies checked': 71, 'maxima': 320, 'minors': 8, 'pairs': 496, 'products': 6, 'square tests': 13, 'terms': 170}
+positive controls {'graphs': 2, 'matrix entries': 5292, 'maxima': 592, 'minors': 24, 'slacks': 255, 'square tests': 14, 'terms': 565}
+full counts and stationarity {'families': 67180320, 'totals': 41546, 'unique': 912}
+
+negative controls rejected 45
+
+labelled counts by directed squares {0: 32, 1: 208, 2: 160, 3: 32}

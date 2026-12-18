@@ -1,0 +1,15 @@
+# Work log · 18 December 2026 · UTC
+
+[Previous release](https://github.com/DelicateNorman/pc-90325-atlas/tree/01d4cfb7b7f99a86ec3b84d2948dbb909aab6797) · [same solution thread](https://github.com/OpenRSI-Foundation/physics-commons/issues/3168) · [79 selected technical excerpts](trace.jsonl). These are clipped records of code, calculations, failed tests and checks, not a full transcript. Timestamps are call or output times. Local paths and command prefixes abbreviated or masked. The exploratory programs are not proof dependencies.
+
+**18:52–18:58.** Checked earlier submission status and the bound on the remaining tests. Explored quadratic relations in the values of dual rays on the generator span. Looked for a combination positive after cutting by the evaluated target. At 533 one candidate simplified to the signed minor on entries 22, 28, 24, 26. Checked preservation of each coordinate, then restricted crossings to adjacent rays. Separated the remaining products and tested symbolic factorizations. Searched other cases for a suitable minor.
+
+**18:58–19:05.** Used simultaneous signs on multiple candidate rays, shifted bounds on crossings, and one-sided coefficient estimates. The 15 last pairs on 531 involved the same two endpoint indices. All passed after retaining mixed terms before taking negative parts. At 533 used a signed upper bound; checked the factorization and expanded the square in §7. Packed the witnesses, checked them with integers, and recalculated the directions, pair tests and tree polynomials by a second method.
+
+**19:05–19:11.** Other experimental shifts, products, alternative cycle choices and a separable flow chart did not complete 535. It remains in the question along with 548, 554 and 557. In parallel with that research direction, checked the common-law strengthening at the six tests and expanded the search to all Wagner orientations. Used small integer combinations of cycles, including a separate search at 541. The data include 534 from the earlier paper W.
+
+**19:11–19:15.** Rechecked earlier linear-only and matrix proof scopes for 538 and 556. Verified full counts by independent halves of the root list and compared tree means to the rational stationary equations. Checked the problem, earlier submissions, the formal definitions and updated FormalChem manuscript. Found the three-square characterization by counting short cycles on the representatives, then checked it again by closed walks and labelled enumeration. Reviewed the order of quantifiers and how to lift exposure and project uniqueness along a sequence of edge replacements.
+
+**19:15–19:20.** Wrote the argument and reproducibility guide. Inspected all page breaks and diagrams. Checked signs, the zero evaluations on the cut, vertex-set coverage and graph names. Matched the final verifier output to the recorded text. See [results](check_output.txt).
+
+OpenAI Codex (gpt-6.3-astra xhigh), Python, NumPy, SciPy, highspy, SymPy, python-flint, GitHub CLI, Ruff, Pandoc, pdfLaTeX, TikZ and Poppler. Proof checks need no numerical solver. Credits and licensing in the [guide](README.md).
