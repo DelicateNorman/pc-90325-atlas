@@ -1,0 +1,234 @@
+# Two tests at cycle rank five
+
+**Xinglang Zhang** (Independent Researcher) and **Zhiqing Cui** (HKUST)\
+[PC-90325, solution #3168](https://github.com/OpenRSI-Foundation/physics-commons/issues/3168), 18 December 2026
+
+## 1. Result
+
+Let **C** be the [fixed-drive conjecture](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90325) and **E** its strengthening using exposed families. We recall both on the next page.
+
+**Theorem.** E holds on Wagner orientation 548. Thus C on all networks of cycle rank $\beta=m-n+1\le5$ is equivalent to C on just **554 and 557**. The arc count $m$ counts both directions and labelled parallel channels separately.
+
+Here is the [census](https://github.com/DelicateNorman/pc-90325-atlas/blob/b5b5a0664f5aa076f43ff72c3cb1ff049b16ff39/rank5/index.txt) notation, tail first:
+
+~~~text
+548  01 02 14 15 26 30 42 47 53 65 67 73
+
+554  01 02 15 24 26 30 37 41 53 65 74 76
+557  01 02 15 24 30 41 47 53 56 62 73 76
+~~~
+
+We use the [three-test result R](https://github.com/DelicateNorman/pc-90325-atlas/blob/b5b5a0664f5aa076f43ff72c3cb1ff049b16ff39/ratio/proof.pdf), §§1–2, including its earlier inputs. It suffices to prove E on 548. We do not decide 554 or 557.
+
+**Actual failures.** Of R's seven possible subdivision types for a failure in this range, only **321, 323, 554, 557** remain. Suppression in that proof preserves failure of E, and any failure of C implies failure of E. By the [incoming splits](https://github.com/DelicateNorman/pc-90325-atlas/blob/b5b5a0664f5aa076f43ff72c3cb1ff049b16ff39/nine/proof.pdf), §§2 and 4, E on 548 implies E on 317 and 331. The two extras 321 and 323 split to 557. A split changes the graph and is not a subdivision.
+
+\newpage
+
+# 2. A putative separator
+
+For a strongly connected loopless digraph with rates $W_e\exp(\lambda d_e)$, $W_e>0$, let $\pi$ be the stationary law and $x$ its log derivative at zero. A family picks an in-tree at every root, with arc indicators by row in $M$. Uniqueness means that its column totals determine the family. Exposure means a single score on arcs makes each chosen tree the strict maximizer at its root. Summing comparisons gives uniqueness.
+
+For all $W,d$, C asks whether
+$$
+             x\in\operatorname{conv}_M (I-\mathbf1\pi^\top)Md
+$$
+over unique families. E uses exposed families. The law may depend on the drive but must work across all roots.
+
+**On 548.** Use the reduction of R, §3. Balance rates to $q_{ij}=\pi_i W_{ij}$, preserving relative tree weights at each root. Remove the drive on each tail's first arc by subtracting it from all drives there. Subtract row 0 and omit it to compare responses modulo constants. The retained columns are $02,15,47,67$. For 40 verified strict scores write $U_j=(1,V_j)$ with the reduced family matrices in row order.
+
+The directed tree formula gives the target from the correspondingly reduced tree marginals $N/Z$, where $Z>0$ is the common partition sum. Set $T=(Z,N)$ and $L=\operatorname{span}\{U_j\}$. A failure of E gives a reduced drive $\delta$ for which $(N/Z)\delta$ is strictly separated from the convex hull of the $V_j\delta$. Thus there would be a form
+$$
+           z(h,H)=\lambda_0 h-b^\top H\delta
+$$
+positive on all $U_j$ and negative on $T$.
+
+\newpage
+
+# 3. Switching the quadratic
+
+The directed simple cycles in order, numbered from zero, are
+$$
+ 01530,\quad014730,\quad026530,\quad026730,\quad
+ 01426530,\quad01426730 .
+$$
+Every positive circulation is a nonnegative sum of cycles (successively subtract a cycle until no flow remains). The incidence vectors of cycles 2 and 5 sum to the same vector as those of 3 and 4. Transfer the smaller of weights 3 and 4 from each to 2 and 5. This gives two cells:
+
+| Cell | Permitted cycle indices | Forms used |
+|:---|:---|:---|
+| I | 0, 1, 2, 3, 5 | $A$ or $B$ |
+| II | 0, 1, 2, 4, 5 | $B$ |
+
+All coefficients of the degree-seven tree polynomial $T$ in each cell lie in $L$ by exact computation. The dimension is 16.
+
+**Two identities.** A symmetric bilinear form $Q$ on $L^*$ is specified by 16 indices and a symmetric integer matrix $D$. For $u(f)$ the column of the 16 corresponding $f(U_j)$, put
+$$
+               Q(f,g)=u(f)^\top D u(g).
+$$
+For each of our two choices $Q=A,B$, expand $Q(z,z)$ in the 12 variables consisting of $\lambda_0$, the seven entries of $b$ and the four of $\delta$. The verifier finds every coefficient zero.
+
+For each given flow we choose one of $A,B$ and prove $Q(f,f)>0$ for every $f$ nonnegative on the $U_j$ with $f(T)<0$. Since $z|_L$ would be such a form, this suffices.
+
+\newpage
+
+# 4. What must be checked
+
+Use [the cut argument M](https://github.com/DelicateNorman/pc-90325-atlas/blob/b5b5a0664f5aa076f43ff72c3cb1ff049b16ff39/minor/proof.pdf), §§4–6. In $L^*$ take the cone of forms nonnegative on the $U_j$. Write $f_i$ for its extreme rays as numbered and scaled in **548.json.xz**. Let $P_i=f_i(T)$ and $Q_{ij}=Q(f_i,f_j)$.
+
+When a negative evaluation exists, the part of the cone where $f(T)\le0$ is generated by the following:
+
+1. $f_i$ where $P_i=-s_i<0$;
+2. $C_{ij}=P_j f_i+s_i f_j$ where $P_i<0$, $P_j\ge0$ and the rays are adjacent.
+
+Indeed a half-space cut of a bounded base retains vertices and intersects edges. A zero vertex has a descending incident edge towards a negative vertex since the incident edge directions generate feasible directions. This includes zero endpoints in the second rule.
+
+We verify $P_i\ge0$ outside an active list. Check $Q_{ik}>0$ on every pair of active indices. For each ordered edge starting in the list, set
+$$
+ F=f_j+u f_i,\qquad p=P_j+uP_i,\qquad u\ge0.
+$$
+Choose shifts so $p\ge0$ at crossings and $Q(F,f_k)\ge0$ for all active $k$. This handles every mixed pairing since $C_{ij}=p f_i+s_i F$.
+
+For a second such edge let $G,r$ denote its shifted form and evaluation. When $Q(F,G)\ge0$, the crossing pair is automatic. Once all remaining crossing pairs are nonnegative, we are done: a combination with negative evaluation must use at least one generator of type 1 with positive weight, hence has strictly positive self-pairing.
+
+\newpage
+
+# 5. Product bounds and exceptions
+
+Use the following table. The active list allows possible negative evaluations. We do not assume that they occur simultaneously.
+
+| Cell, form | Active | Edges | Pairs | Products | Extra |
+|:---|:---|---:|---:|---:|---:|
+| I, $A$ | 30 | 85 | 3655 | 65 | 5 |
+| I, $B$ | 30 | 85 | 3655 | 0 | 2 |
+| II, $B$ | 30,58,130 | 130 | 8515 | 16 | 0 |
+
+Pairs are unordered with repetition. The product column uses M, §6, tags 1 and 5. Recall their exact content. With second edge $(k,m)$, put
+$$
+ H=Q_{ik}>0,\quad d'=Q(f_i,G),\quad e'=Q(F,f_k),\quad
+ g=-Q(F,G).
+$$
+For this pair one may lower either shift (still nonnegative) since this only increases the shifted evaluation at a crossing. Recheck $d',e'\ge0$. For $g>0$ it suffices to verify one of
+$$
+\begin{aligned}
+ Hpr &\ge gP_i^- P_k^-,\\
+ gHpr &\ge (gP_i+d'p)^-(gP_k+e'r)^-,
+\end{aligned}
+$$
+where superscript minus replaces each coefficient $c$ by $\max(-c,0)$. These imply $Hpr+d'p s_k+e'r s_i\ge g s_i s_k$ as in M.
+
+The 81 product checks hold on entire cells. Positive shifts have cell-wide nonnegativity certificates for the shifted evaluations, with one exception: for $B$ in I we change the shift on $(30,6)$ from 0 to 1, checking $P_6+P_{30}\ge0$ only where we use $B$. The seven extra entries are addressed next.
+
+\newpage
+
+# 6. The switching rule
+
+In cell I write $a,b,c,d,f$ for cycle weights in order. Here and below the lower-case letters are local scalars. The verifier checks
+$$
+\begin{aligned}
+ P_{30}&=f(b+d+f)(c+d+f)(a+b+c+d+f)\\
+       &\qquad{}\times\left[a(b+f)^2+cf(b+f)-abc\right].
+\end{aligned}
+$$
+If $P_{30}\ge0$, no negative evaluation exists. Otherwise $a,b,c,f>0$ and the following variables are strictly positive:
+$$
+ t=\frac bf,\qquad x=\frac{ab}{f(b+f)}-1,\qquad
+ y=\frac{cbx}{(b+f)^2(1+x)}-1.
+$$
+Indeed negativity gives $c[ab-f(b+f)]>a(b+f)^2$, first giving $x>0$, then $y>0$.
+
+By homogeneity rescale all weights so that $f=tx$. This gives
+$$
+ a=x(1+t)(1+x),\quad b=t^2x,\quad
+ c=(1+t)^2(1+x)(1+y).
+$$
+Use the rescaled $d$. Define $w=t^2(1+t)>0$. Use $B$ for $0\le d\le w$ and $A$ for $d\ge w$. Either works at equality. A second threshold $w(1+y)=bc/a$ divides the $A$ calculation into two.
+
+<!-- regions -->
+
+\newpage
+
+# 7. Middle and high ranges
+
+For the seven extra entries use the actual, unshifted pairings. In cell I denote $s=-P_{30}>0$. For end indices $j,m$ put
+$$
+\begin{aligned}
+ D_Q(j,m)&=Q(C_{30,j},C_{30,m})\\
+ &=Q_{30,30} P_jP_m+s(Q_{30,m}P_j+Q_{30,j}P_m)
+     +s^2Q_{jm}.
+\end{aligned}
+$$
+Both $A$ and $B$ have $Q_{30,30}=4$. For $A$ check these five pairs:
+$$
+ (6,48),\ (10,25),\ (25,68),\ (25,114),\ (25,162).
+$$
+
+**Middle:** $w\le d\le w(1+y)$. Set $v=d/w-1$ and $u=y-v$. Both are nonnegative. Substitute $d=w(1+v)$ and $y=u+v$ in §6. Every coefficient of each resulting $D_A$ is nonnegative.
+
+**High:** $d\ge w(1+y)$. Put $d=w(1+y)+v$, with $v\ge0$. In variables $t,x,y,v$ use 134 two-term estimates in total. To cover a negative term $-h X^\alpha$ take positive terms with exponents $\beta,\gamma$ such that
+$$
+ \beta+\gamma=2\alpha,\qquad
+ R X^\beta+S X^\gamma\ge h X^\alpha
+$$
+by $4RS\ge h^2$, $R,S>0$. Here $X$ is the variable tuple. Deduct both amounts from the available coefficients and cancel the negative term. Each deduction is checked and the remaining coefficients are nonnegative. This argument includes zero coordinates without division.
+
+\newpage
+
+# 8. Low range
+
+Suppose $0<d\le w$. Use $B$, taking $v=w/d-1\ge0$. For homogeneous tests multiply the coordinates $a,b,c,f$ of §6 by $1+v$ and replace $d$ by $w$. The only new shift test $P_6+P_{30}\ge0$ and the extra test $D_B(5,9)\ge0$ then hold coefficientwise.
+
+**Last pair.** We must show
+$$
+ D_B(4,47)=(4P_4-2s)P_{47}-s^2\ge0 .
+$$
+Before substituting for $d$, the program verifies an exact polynomial identity $D_B(4,47)=GJ$ in $t,x,y,d$, where
+$$
+\begin{aligned}
+ G={}&t^4x^7(1+t)^5(1+x)^2(b+d+f)\\
+     &{}\cdot(a+b+c+d+f)(c+d+f)^2.
+\end{aligned}
+$$
+Here $a,b,c,f$ are from §6. The 257 coefficients of $J$ are supplied; its degree in $d$ is at most two. Since $G\ge0$, it suffices to prove
+$$
+          (1+v)^2 J(t,x,y,w/(1+v))\ge0 .
+$$
+Multiply this polynomial by 8. After subtracting the prescribed 42 positive monomial multiples of squares, all coefficients of the remainder are nonnegative. Thus the low-range tests hold. At $d=0$ take the limit from positive $d$ in the original polynomials, keeping $t,x,y$ fixed. No conclusion at this endpoint requires finite $v$.
+
+This completes every extra test of §5, so the strict separator of §2 cannot exist. This proves E on 548 and hence the stated reduction.
+
+\newpage
+
+# 9. Checks that distinguish the forms
+
+Using the same quadratic everywhere in cell I would invalidate these certificates. The following examples use the original cycle coordinates $(a,b,c,d,f)$. All arc flows are positive.
+
+**High boundary.** For $(4,1,136,34,1)$ we have $t=x=1$, $y=16$ and $d=w(1+y)$. Here $P_{30}=-277364736$ and
+$$
+              D_B(4,47)=-2727378484199424.
+$$
+But $D_A(4,47)\ge0$. Thus a check of $B$ alone could not use our pairing criterion here.
+
+**Low boundary.** Use the coordinates in §6 with
+$$
+        t=8192,\qquad x=t^2/8,\qquad y=1,\qquad d=0.
+$$
+We have $P_{30}<0$, $D_A(25,68)<0$ and $D_A(25,114)<0$, whereas both $B$ pairings are nonnegative. This example lies in both cells. By continuity the strict signs persist at sufficiently small positive $d$ as well.
+
+**switch/controls.py** checks the three examples of wrong pairings directly, including adjacency and signs at the endpoints, and tests 34 corruptions of the proof inputs. A negative pairing does not demonstrate a separator or a violation of C. Nor do we rule out a different single quadratic.
+
+\newpage
+
+# 10. Reproduction and scope
+
+**Required.** Use Python 3.10 or later with lzma, standard library only. After the nine commands in the [guide to R](https://github.com/DelicateNorman/pc-90325-atlas/blob/b5b5a0664f5aa076f43ff72c3cb1ff049b16ff39/ratio/README.md), run from the release root:
+
+~~~text
+python3 -B switch/checks.py
+~~~
+
+The calculation is part of the proof. It regenerates the 40 scores' strict maxima and 234 extreme directions. It checks the 195 and 229 tree coefficients, quadratic identities, shifts and all 15,825 pair tests in §5, including the special regions. The 81 product bounds use tag 1 in 75 cases and tag 5 in six. See **switch/README.md** for the data layout.
+
+**Further checks.** The alternative calculation reconstructs directions from slacks, tests 699 adjacencies by exact rank and compares 16 Laplacian cofactors. On each quadratic it evaluates the separator identity at 840 points. For each mass in $\{-1,0,1\}$ use each unit vector or sum of two distinct units in each other factor. These suffice: separating powers of mass leaves a constant, a bilinear form and a polynomial homogeneous of degree two in each factor; the unit sums recover all cross terms. The calculation also checks the substitutions with a separate multivariate polynomial library. Some routines are shared. This is not a formal proof.
+
+**Attribution.** See R, M, the [source notes](https://github.com/DelicateNorman/pc-90325-atlas/blob/b5b5a0664f5aa076f43ff72c3cb1ff049b16ff39/rank5/sources.md) and the [FormalChem open problems](https://github.com/FormalChem/FormalChem-Research/blob/4e2033774ece1542f07f35604a2df3e6b25a9db8/manuscripts/fancher-horowitz-tur-arxiv/main.tex#L845-L860). We use prior results with their computations, not a rebuilt Lean development. General C remains open here.
+
+Equal contributions (50% each): supervision and computing resources. OpenAI Codex (gpt-6.3-astra xhigh); see the work log.
