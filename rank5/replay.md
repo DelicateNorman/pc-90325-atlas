@@ -1,0 +1,9 @@
+# 9. Verification
+
+The inputs are B, S and **five.json.xz**. From the root of the release run the three checks of S (p. 15), then **python3 -B rank5/check.py**. All use only the Python standard library. The full census, including the 18 question marks, is **rank5/index.txt**. Number vertices from zero, sort arcs lexicographically, and sort simple cycles by length and then vertex sequence starting with the minimum. Within each polynomial, sort the lists of cycle indices lexicographically, retaining repetitions.
+
+The grouped calculation checks 67,314 linear and 1,872 quadratic ordinary certificates. It covers 574 exceptional terms in 339 blocks. The matrix calculation checks 8,786 dual rays across 162 graphs, with 1,534 square decompositions. The certificate checks are part of the proof; the following are additional controls.
+
+**Counting.** Count labelled skeletons separately by recursing on degree sequences. Subtract the 35 pairs of disjoint four-cliques at eight vertices. Compare to disjoint permutation orbits. Match all orientations passing the nonempty proper cut test against the automorphism orbits. This gives 1,806,840 and 7,413,840 labelled strong orientations, respectively.
+
+**Algebra.** A second calculation checks tree sums by expanding directed Laplacian cofactors with derivative tags on each chosen edge, and optimizers by iterating successor maps. It evaluates the pair identities at $y=-1,0,1$ with $b,\delta$ independently sums of two basis vectors, repetition allowed. This determines the polynomials: the constant in $y$ has bidegree $(2,2)$, the linear coefficient bidegree $(1,1)$ and the quadratic coefficient is constant. Repeated indices give the squares and distinct ones recover the mixed terms. Each square decomposition is also checked by binomial expansion and point substitution.

@@ -1,0 +1,8 @@
+methods {'cells': 306, 'cross': 697, 'cuts': 3, 'diagonal': 589, 'direct': 15880, 'exclusion': 217, 'facets': 8786, 'group': 376, 'group cells': 493, 'groups': 339, 'joint': 23, 'leaves': 500, 'linear': 67314, 'matrix': 162, 'products': 1701, 'quadratic': 1872, 'sign splits': 35, 'sos': 1534, 'span': 47592, 'special': 574, 'splits': 7, 'tail': 2}
+unclassified 18 [286, 302, 312, 313, 317, 321, 323, 331, 332, 349, 488, 531, 533, 534, 535, 548, 554, 557]
+PASS: 538 direct types, two tail exclusions, 18 unclassified
+{'graphs': 538, 'matrix entries': 1726396, 'maxima': 119752, 'minors': 5906, 'pair tests': 937020, 'quadratic tests': 457660, 'square tests': 1534, 'terms': 117352}
+7 connected labelled skeletons 5670 strong orientations 1806840 types 366
+8 connected labelled skeletons 19320 strong orientations 7413840 types 192
+ID 248: 512 positive subsets, 68 table entries, 95 distinct products
+negative controls rejected 16

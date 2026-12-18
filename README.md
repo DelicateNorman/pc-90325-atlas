@@ -8,6 +8,10 @@ Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), solvers, 50% ea
 
 We cover all 100 previously unresolved types in [Titov's table](https://github.com/DTitovAI/physics-commons-research/blob/7b9daf5e5d64cbddb7112965a2eeb4ff589de1f4/pc-90325-marked-orders/checks.txt). The [initial atlas](https://github.com/DelicateNorman/pc-90325-atlas/tree/1790d485899d052004c5a921214a30b934653130) dealt with 67 of them; this revision supplies the other 33. We also recertify 83 earlier types. The other 17 of the 200 are ruled out by minimality, without counting them as direct calculations.
 
+## Supplement: arbitrary size at cycle rank five
+
+[Further result](rank5/README.md) · [Ten-page paper](rank5/proof.pdf) · [All 558 types](rank5/index.txt). Any failure with cycle rank at most five must be a directed subdivision of one of 18 explicit types. This proves the fixed-drive assertion for planar graphs in that range. For the supplemental theorem run `python3 -B rank5/check.py` after the three commands below.
+
 ## Required computation
 
 Use Python 3.10 or later, standard library with lzma, from the release root. Tested on Python 3.12.3. Run all three commands:
