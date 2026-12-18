@@ -6,6 +6,7 @@ from sys import argv
 from collections import Counter
 from cases import graphs, require, thin, enc
 from verify import inputs, baseline
+from extension import records, strong_records
 
 
 def compare(path):
@@ -23,6 +24,8 @@ def compare(path):
     require(len(rows) == 200, "table size")
     prev = baseline()
     fresh = {r[0] for r in inputs()} - prev
+    fresh.update(r[0] for r in records() + strong_records())
+    require(len(fresh) == 100, "all previously unresolved")
     for i, (g, row) in enumerate(zip(graphs(), rows, strict=True)):
         require(i == int(row[0]) and enc(g) == " ".join(row[1:11]), "graph order")
         require(

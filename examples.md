@@ -1,4 +1,4 @@
-# 6. The finite proof
+# 6. First stage: the finite calculation
 
 Run **verify.py** with the supplied compressed JSON. Arcs are sorted tail first, then head. Cycles are indexed from zero by length, then by their directed vertex words starting at their smallest vertex. Trees are checked by following successors from all vertices. For each five-arc tree, choosing any allowed cycle containing each arc generates one term of the tree product. Its sorted cycle indices identify the monomial, repetitions retained.
 
@@ -12,4 +12,4 @@ The verifier checks the graph, strict tree winners and cell cover, expands the p
 
 **ID 48** uses $t_0+t_1+t_2+t_4$ on cell $01234$, $t_0+t_2$ on $01236$, and $t_1+t_4$ on $12345$.
 
-For the 67 additional graphs there are 173 cells, 51 binary splits and 11 multiplications, giving 224 final charts. The 19,642 terms require 12,411 distinct linear and 579 quadratic checks. The 83 comparison graphs use all cycles directly and pass 7,756 linear and 35 quadratic checks. This proves the theorem by §§2–5.
+For the 67 additional graphs there are 173 cells, 51 binary splits and 11 multiplications, giving 224 final charts. The 19,642 terms require 12,411 distinct linear and 579 quadratic checks. The 83 comparison graphs use all cycles directly and pass 7,756 linear and 35 quadratic checks. By §§2–5 this proves (1) on all 150 types.

@@ -1,0 +1,11 @@
+new records 30 [0, 3, 4, 6, 15, 16, 19, 33, 35, 38, 39, 40, 41, 45, 66, 73, 78, 83, 92, 103, 106, 112, 132, 135, 141, 172, 180, 186, 188, 195]
+new totals {'cells': 47, 'cross': 301, 'cuts': 6, 'diagonal': 184, 'exclusion': 85, 'groups': 98, 'leaves': 53, 'linear': 3483, 'products': 554, 'quadratic': 100, 'scores': 897, 'special': 184}
+matrix IDs [3, 15, 16, 19, 39, 40, 66, 73, 78, 83, 92, 103, 112, 132, 141, 172, 185, 188, 189, 195, 199]
+matrix totals {'cells': 34, 'direct': 1752, 'facets': 1224, 'sos': 453, 'span': 2372}
+overlap 18
+all 33 remaining IDs verified
+extension audit {'cofactors': 522, 'maxima': 9096, 'product tests': 218250, 'squares at nodes': 57078, 'terms': 6139}
+extension corruptions rejected 14
+comparison {'?': 100, 'D': 15, 'DM': 2, 'M': 83} additional 100
+stage one cell facet incidences {'boundary': 645, 'paired': 220}
+stage two cell facet incidences {'boundary': 345, 'paired': 60}

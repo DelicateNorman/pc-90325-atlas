@@ -3,7 +3,7 @@
 from subprocess import run
 from pathlib import Path
 
-parts = "result response cover charts identity examples reduction audit sources".split()
+parts = "result response cover charts identity examples reduction audit residual pairing products matrix least finish tests sources".split()
 run(
     [
         "pandoc",

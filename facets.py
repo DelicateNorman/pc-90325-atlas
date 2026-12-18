@@ -6,6 +6,7 @@ from collections import Counter
 from cases import graphs, require
 from verify import inputs, baseline
 from minors import setup
+from extension import records, strong_records
 
 TERMS = [
     (p, (-1) ** sum(a > b for a, b in combinations(p, 2)))
@@ -18,10 +19,10 @@ def det(rows):
     return sum(k * u[a] * v[b] * w[c] * x[d] * y[e] for (a, b, c, d, e), k in TERMS)
 
 
-def check():
+def verify(rows, stage):
     old = baseline()
     counts = Counter()
-    for i, name, scores, charts, proofs in inputs():
+    for i, name, scores, charts, proofs in rows:
         _, R = setup(graphs()[i])
         if i in old:
             require(charts == [[list(range(len(R))), []]], "all rays")
@@ -53,7 +54,20 @@ def check():
                         "internal gap",
                     )
                     counts["paired"] += 1
-    print("additional cell facet incidences", dict(sorted(counts.items())))
+    print(stage, "cell facet incidences", dict(sorted(counts.items())))
+
+
+def check():
+    verify(inputs(), "stage one")
+    rows = [
+        (i, name, scores, [(s, op) for s, op, _ in cells], None)
+        for i, name, scores, cells in records()
+    ]
+    rows.extend(
+        (i, name, scores, [(s, []) for s, _ in cells], None)
+        for i, name, scores, A, cells in strong_records()
+    )
+    verify(rows, "stage two")
 
 
 if __name__ == "__main__":

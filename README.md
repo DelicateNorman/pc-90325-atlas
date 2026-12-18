@@ -1,20 +1,28 @@
-# Local cycle coordinates for Markov response · PC-90325
+# Stationary Markov response through six states · PC-90325
 
-Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), solvers. Equal contributions (50% each): supervision and computing resources.
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), solvers, 50% each: supervision and computing resources.
 
-[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90325) · [Nine-page proof](proof.pdf) · [Graph list](census.txt) · [Sources](sources.md) · [Run output](check_output.txt) · [Work log](log.md) · [Selected trajectory](trace.jsonl)
+[Question](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90325) · [16-page proof](proof.pdf) · [All 200 types](index.txt) · [Sources](sources.md) · [Research log](log.md)
 
-**Partial result.** We prove the fixed-drive assertion for 67 six-state types marked “?” in [Titov's census](https://github.com/DTitovAI/physics-commons-research/blob/7b9daf5e5d64cbddb7112965a2eeb4ff589de1f4/pc-90325-marked-orders/checks.txt). Use smaller sets of cycle rays, compare two ray coordinates or change a common polynomial denominator before testing coefficients. Exact witnesses certify every rate assignment on the specified graphs, without a common-law assumption across drives. We independently supply witnesses for 83 previous types. The earlier structural reductions, used only for the combined count, leave 33 of 200 candidates for a least six-state obstruction to the exposed version.
+**Partial solution to the general problem.** For arbitrary positive rates and each fixed perturbation on a strongly connected loopless network of at most six states, the centered log response comes from a single probability distribution over simultaneously exposed tree families. This proves the required uniqueness-based statement in that size range, including parallel channels. Any counterexample needs at least seven states. The general fixed-drive conjecture remains open here.
 
-## Check the proof
+We cover all 100 previously unresolved types in [Titov's table](https://github.com/DTitovAI/physics-commons-research/blob/7b9daf5e5d64cbddb7112965a2eeb4ff589de1f4/pc-90325-marked-orders/checks.txt). The [initial atlas](https://github.com/DelicateNorman/pc-90325-atlas/tree/1790d485899d052004c5a921214a30b934653130) dealt with 67 of them; this revision supplies the other 33. We also recertify 83 earlier types. The other 17 of the 200 are ruled out by minimality, without counting them as direct calculations.
 
-Use Python 3.10 or later with the standard library (tested on 3.12.3, with lzma). From this directory:
+## Required computation
+
+Use Python 3.10 or later, standard library with lzma, from the release root. Tested on Python 3.12.3. Run all three commands:
 
 ~~~sh
+python3 -B base/prove.py
 python3 -B verify.py
+python3 -B extension.py
 ~~~
 
-This is the required finite calculation. No network or optimization solver is used. It must finish with “all graph records, covers and integer identities verified”. [verify.py](verify.py) checks all 150 direct cases, all 17 tail masks and the generated census against the printed one. The tail masks use an earlier theorem about **minimality**; the direct cases do not depend on it.
+1. [Base proof](base/proof.pdf), [program](base/prove.py), [output](base/output.txt): our [earlier note](https://github.com/DelicateNorman/steady-response-hull/blob/b786eef184a90d185c74a68d498f55d5844aeb3a/proof.pdf) and the calculation it uses, included verbatim at its original pin. This is the prior five-state and cycle-rank-four input. The open range described there predates this paper.
+2. [First stage](verify.py), [output](check_output.txt). This regenerates all 150 direct cases in the initial atlas and the 17 tail masks. The 33 question marks in [census.txt](census.txt) are deliberately the first-stage result.
+3. [Second stage](extension.py), [output](extension_output.txt). The last line of this command must be “all 33 remaining IDs verified”. Two calculations cover 30 and 21 types with overlap 18. The [support argument](least.md) and [rank test](finish.md) complete the proof.
+
+## First stage
 
 - [Statement](result.md), [response reduction](response.md), [coverage](cover.md): [cases.py](cases.py) enumerates orientations, [trees.py](trees.py) generates trees and cycles, checks score winners and proves the cover.
 - [Chart changes](charts.md), [witnesses](identity.md), [finite proof](examples.md): [charts.py](charts.py) expands every leaf and [identity.py](identity.py) checks integer identities.
@@ -22,13 +30,21 @@ This is the required finite calculation. No network or optimization solver is us
 
 [cert.json.xz](cert.json.xz) is an XZ-compressed JSON array, SHA-256 `6712f57e416ca18b79af61ad11834d6b87f550618aa92d736ba41b118e357a76`. Each record is [ID, arc string, scores, charts, witnesses]. All indices start at zero. Each chart lists its cycle indices followed by an operation: [] for no change, ["b", i, j, [], []] for the two comparisons, ["r", B, []] for the multiplier on B. A witness is a list of [score index, weight] or [first index, second index, weight]. See §6 for ordering. All checks use arbitrary precision integers; weights reach 55 bits, so avoid floating-point JSON conversion.
 
-## Supplementary checks
+## Second stage
+
+- [Residuals](residual.md), [product allocation lemma](pairing.md), [pair tests](products.md). The grouped method proves inclusion after fixing a drive. It can handle monomials which the separate coefficient test does not resolve. [groups.py](groups.py) verifies the combinatorics and [quartic.py](quartic.py) the formal identities.
+- [Matrix proof](matrix.md). On 21 types the centered mixture can even be independent of the drive. [cone.py](cone.py) regenerates the full list of dual rays for the supplied score set. [squarecheck.py](squarecheck.py) tests spans and nonnegative polynomials.
+- [Formats and hashes](format.md) for [groups.json.xz](groups.json.xz) and [squares.json.xz](squares.json.xz). No search or external solver is required.
+
+## Additional checks
 
 ~~~sh
 python3 -B facets.py
 python3 -B crosscheck.py
 python3 -B tamper.py
 python3 -B orbits.py
+python3 -B second.py
+python3 -B corrupt.py
 ~~~
 
 - [facets.py](facets.py): test both sides of all interior facets, without recursive subtraction.
@@ -36,6 +52,8 @@ python3 -B orbits.py
 - [tamper.py](tamper.py): reject sixteen corruptions including bad weights, ties, broken covers, an omitted multiplier and altered target order.
 - [orbits.py](orbits.py): match all 137,340 labelled strongly connected orientations across 537 eligible skeletons against disjoint full permutation orbits.
 
-Optionally download the exact [checks.txt](https://github.com/DTitovAI/physics-commons-research/blob/7b9daf5e5d64cbddb7112965a2eeb4ff589de1f4/pc-90325-marked-orders/checks.txt) from #3137 as plain text and run `python3 -B compare.py checks.txt`. [compare.py](compare.py) verifies its digest, all 200 IDs and groups, and the 67 additional cases against both earlier branching and layer conditions. This is the last line of the supplied output. Use `python3 -IB render.py` with Pandoc, pdfLaTeX and [these packages](layout.tex) to rebuild the paper from its [sources in order](render.py).
+- [second.py](second.py) and [corrupt.py](corrupt.py): 522 directed cofactors, 218,250 evaluations of the product identities, 57,078 checks on the integer simplex, and 14 further fault injections. See [test details](tests.md).
 
-OpenAI Codex (gpt-6.3-astra xhigh); search tools and scope in the work log. Original text and data CC BY 4.0; code Apache-2.0.
+Optionally download the exact [checks.txt](https://github.com/DTitovAI/physics-commons-research/blob/7b9daf5e5d64cbddb7112965a2eeb4ff589de1f4/pc-90325-marked-orders/checks.txt) from #3137 as plain text and run `python3 -B compare.py checks.txt`. [compare.py](compare.py) verifies its digest, all 200 IDs and groups, and all 100 additional cases against both earlier branching and layer conditions. The comparison and updated two-stage facet counts are in extension_output.txt; check_output.txt records the initial stage only. Use `python3 -IB render.py` with Pandoc, pdfLaTeX and [these packages](layout.tex) to rebuild the paper from its [sources in order](render.py).
+
+[First-stage excerpts](trace.jsonl) · [Second-stage excerpts](extension_trace.jsonl). OpenAI Codex (gpt-6.3-astra xhigh); search tools and scope in the work log. Original text and data CC BY 4.0; code Apache-2.0.
