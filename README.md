@@ -12,6 +12,10 @@ We cover all 100 previously unresolved types in [Titov's table](https://github.c
 
 [Further result](rank5/README.md) · [Ten-page paper](rank5/proof.pdf) · [All 558 types](rank5/index.txt). Any failure with cycle rank at most five must be a directed subdivision of one of 18 explicit types. This proves the fixed-drive assertion for planar graphs in that range. For the supplemental theorem run `python3 -B rank5/check.py` after the three commands below.
 
+## Addendum: nine graphs suffice to test cycle rank five
+
+[Six-page proof](nine/proof.pdf) · [Guide](nine/README.md) · [Nine graphs and family counts](nine/check_output.txt). The addendum covers four of the 18 types directly. Of the 14 remaining possible subdivision types, five reduce by incoming splits to other members of the list. On each of the final nine tests the exposed and uniquely constructable family sets coincide. Conjecture C through cycle rank five is therefore equivalent to C on these nine graphs. We do not settle all nine. Run `python3 -B nine/check9.py` after the four prerequisite checks.
+
 ## Required computation
 
 Use Python 3.10 or later, standard library with lzma, from the release root. Tested on Python 3.12.3. Run all three commands:

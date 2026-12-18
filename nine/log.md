@@ -1,0 +1,13 @@
+# Work log · 18 December 2026 · UTC
+
+[Rank-five starting point](https://github.com/DelicateNorman/pc-90325-atlas/tree/90a28979ec661f301a9291c567beee7d1a2fe60b). Continuing the same partial result, [#3168](https://github.com/OpenRSI-Foundation/physics-commons/issues/3168). See [prior references](../rank5/sources.md). The [43 excerpts](trace.jsonl) are selected and clipped technical records, not a full transcript or a replay script. Times are call or result times. Some entries show only completion output. Local paths and command prefixes omitted or abbreviated.
+
+**18:06–18:10.** Checked discussion, outstanding cases and the earlier joint construction. Searched for certificates with every subset of the pairs having the same exponent, then sign tests for individual uncovered subcases. At 312 no further sign splits were needed. At 313 and 302 there were one and three missing entries. Covered those with sign branches, recovering integer identities from proposed supports. Checked with the two earlier programs.
+
+**18:10–18:16.** Further sign searches covered 332. Other experiments on boundary support, alternative comparisons, squared factors and signs of sums were inconclusive. The first vertex-split search reported possible identifications; two tentative labels required correction by testing the actual arc lists. No numerical obstruction was counted as a negative result.
+
+**18:16–18:21.** Looked at graphs having a vertex on all directed cycles, tested curvature at sample stationary points and compared a path description of 286 to tree matrices. The first exploratory path calculation incorrectly pinned two coordinates. After keeping only vertex 6 pinned, the 120 orders matched 35 matrices and 96 rational flows matched. This is not a proof of 286 and is not an input. Counted unique families on the original eighteen, compared to exposure witnesses, and checked which implications remain after the four new direct calculations. Checked solution discussions, problem listings, form and guide again.
+
+**18:21–18:25.** Constructed a verifier, the archived data and an independent full-count check. Recomputed four sets of coefficients and scores, checked all five tree lifts at the old roots, tested omissions and collisions, and compared the final output byte for byte. Separated the implications for a single graph from the universal equivalence. Verified that the general reduction invokes the earlier rank arguments only for E. Inspected the rendered paper and tables.
+
+OpenAI Codex (gpt-6.3-astra xhigh), Python, NumPy, HiGHS via highspy, python-flint, SymPy, Ruff, GitHub CLI, Pandoc, pdfLaTeX and Poppler. Optimizer output is unnecessary for verification. Authors and licensing as in the [guide](README.md).

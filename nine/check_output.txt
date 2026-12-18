@@ -1,0 +1,18 @@
+four direct {'cross': 302, 'diagonal': 68, 'exclusion': 117, 'group': 4, 'group cells': 6, 'groups': 6, 'joint': 218, 'leaves': 6, 'linear': 589, 'products': 818, 'quadratic': 21, 'sign splits': 21, 'special': 59}
+splits [(317, 548), (321, 557), (323, 557), (331, 548), (349, 488)]
+id | all families | totals | unique = exposed | arcs
+286 | 75600 | 720 | 35 | 01 02 03 12 26 36 40 45 51 53 64
+488 | 4718592 | 2208 | 40 | 01 02 12 14 25 30 46 47 56 57 63 73
+531 | 983040 | 1316 | 40 | 01 02 14 15 24 26 30 35 47 56 67 73
+533 | 2752512 | 1860 | 40 | 01 02 14 15 24 26 30 47 53 56 67 73
+534 | 1966080 | 1765 | 43 | 01 02 14 15 24 26 30 47 53 65 67 73
+535 | 6291456 | 2341 | 40 | 01 02 14 15 24 26 30 47 53 65 73 76
+548 | 3225600 | 1987 | 40 | 01 02 14 15 26 30 42 47 53 65 67 73
+554 | 1474560 | 1671 | 46 | 01 02 15 24 26 30 37 41 53 65 74 76
+557 | 2764800 | 2074 | 43 | 01 02 15 24 30 41 47 53 56 62 73 76
+PASS: 4 more direct, 5 implications, 9 test graphs
+
+cofactor and evaluation checks {'graphs': 4, 'matrix entries': 14136, 'maxima': 1043, 'minors': 42, 'pair tests': 370440, 'quadratic tests': 4410, 'terms': 669}
+lifted trees {317: 45, 321: 48, 323: 46, 331: 51, 349: 52}
+nine full-arc counts {'families': 24252240, 'aggregate vectors': 15942, 'unique': 367}
+rejected 24 negative controls
