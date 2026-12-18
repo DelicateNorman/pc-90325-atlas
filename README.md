@@ -2,6 +2,8 @@
 
 Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), solvers, 50% each: supervision and computing resources.
 
+**Fixed drives with a vertex cover of size three.** [16-page paper](threecover/proof.pdf) · [Graph criterion and guide](threecover/README.md) · [Output](threecover/check_output.txt). For arbitrary rates the fixed-drive result holds on all-merge networks of any size and on three more mixed classes. In general the vertex-cover question reduces to seven orientations of K₃,₄. Sections 3–8 include blocks and directed paths through degree-two vertices. Run `python3 -B threecover/verify.py` for the new calculations. [recognize.py](threecover/recognize.py) applies the criterion to input graphs. For laws simultaneous in the drive see the separate results below.
+
 **Cycle rank five.** [Fourteen-page proof](five/proof.pdf) · [Full reproduction instructions](five/README.md) · [Integer verifier](five/check5.py) · [Output](five/check_output.txt). The last Wagner test, **557**, is proved. At any size and arc cycle rank at most five, every fixed drive has a law over simultaneously exposed families. Theorem 2 also allows any number of blocks in the underlying simple graph, each with cycle rank at most five or at most six vertices of degree at least three within the block. This includes all six-state networks. The general problem remains open here.
 
 **Three hubs, arbitrary size.** [Paper](hubs/proof.pdf) · [Guide](hubs/README.md) · [Output](hubs/check_output.txt). For strong orientations of the complete bipartite graph on three hubs and n peripherals we prove a common law across drives when all peripherals split. Verify separately with `python3 -B hubs/hubs.py`.

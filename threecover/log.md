@@ -1,0 +1,15 @@
+# Work log · 18 December 2026 · UTC
+
+[Previous version](https://github.com/DelicateNorman/pc-90325-atlas/tree/5bb7485f1569a57744ebf2a74fc63eb66e635fdf) · [Thread](https://github.com/OpenRSI-Foundation/physics-commons/issues/3168) · [31 timed technical excerpts](trace.jsonl). Selected inputs, outputs, trials and drafts with abbreviated invocations and local paths removed. Not a full session transcript. The exploratory routines in these records are not proof dependencies.
+
+**23:02–23:05.** Tested a separating inequality for auxiliary coefficient vectors in the all-merge problem. At actual rates a polynomial calculation suggested nonnegativity. It did not resolve existence at general rates. Switched to the original, fixed-drive quantifiers. Revisited the density bound, the contraction step and the positive construction at two singleton groups in the preceding version.
+
+**23:05–23:12.** Restricting to three hubs that meet all edges reduces minimal failures to seven vertices. Compared the fifteen orientations of the four-peripheral graph. Seven of the ten known common-law obstructions have a vertex meeting every directed cycle. Considered second variations, stationarity rank and path recursions; these did not give a general proof for them.
+
+**23:12–23:18.** Returned to the fixed-drive coefficient method of Titov §5, including tests for small integer drives, positive semidefinite conditions and subdivisions of cycle-coordinate regions. In prior experimental data the score list for 1235 had been extended from 50 to 51; using the extended list all coefficients passed. On 1336 inconclusive coefficients all missed the cycle through 62. Setting its amount to zero permits one application of the rank-five theorem. Tested the three complete cases anew. A diagnostic that assumed every root had two or more trees was discarded: a singleton list has a strict winner automatically.
+
+**23:18–23:22.** Tracked the direction of every surviving crossing in the reduction. The class equivalence uses the fact that the tests themselves are members; it does not require arbitrary subgraph inheritance of fixed-drive laws. Wrote a fresh seven-state verifier expanding both four- and six-cycles. Verified the fifteen classes with 1,144 scores; recalculated by full counts, cofactors and polarization. Changed the expected rejection reason for a wrong omitted cycle: the alternative also has a private arc but fails the monomial inventory. Checked all 1,323 corruptions.
+
+**23:22–23:28.** Reviewed the directed model, paths through centers, singleton groups and the use of the entire deleted-flow term. Confirmed Titov's pinned proof, compared FormalChem's manuscript (not a Lean rebuild) and checked the current form, earlier contributions and assignment. Added a graph recognition program with orientation, block, subdivision, embedding and negative tests. Checked the rendered paper against the output.
+
+OpenAI Codex (gpt-6.3-astra xhigh), Python, NumPy, SciPy, HiGHS, SymPy, python-flint, GitHub CLI, Ruff, Pandoc, pdfLaTeX and Poppler. Original text and data CC BY 4.0; code Apache-2.0.
