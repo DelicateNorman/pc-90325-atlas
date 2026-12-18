@@ -1,0 +1,11 @@
+previous {'cells': 83, 'graphs': 83, 'leaves': 83, 'linear': 7756, 'quadratic': 35, 'scores': 1943, 'terms': 8377}
+additional {'cells': 173, 'cuts': 51, 'graphs': 67, 'leaves': 224, 'linear': 12411, 'products': 11, 'quadratic': 579, 'scores': 1979, 'terms': 19642}
+tail exclusions 17
+additional IDs 2 8 9 18 30 37 42 44 48 49 50 52 54 60 62 67 68 69 70 72 74 75 76 77 79 81 85 86 87 93 96 97 107 109 110 111 113 114 116 118 119 121 122 123 125 126 133 136 138 139 144 145 146 148 149 161 163 165 166 173 183 184 187 192 193 194 196
+remaining 33 IDs 0 3 4 6 15 16 19 33 35 38 39 40 41 45 66 73 78 83 92 103 106 112 132 135 141 172 180 185 186 188 189 195 199
+all graph records, covers and integer identities verified
+additional cell facet incidences {'boundary': 645, 'paired': 220}
+independent checks {'entries': 403340, 'maxima': 23532, 'minors': 1842, 'monomials': 28019, 'polarizations': 92100}
+corruptions rejected 16
+labelled skeletons 537 strong orientations 137340 orbits 200
+comparison {'?': 100, 'D': 15, 'DM': 2, 'M': 83} additional 67
