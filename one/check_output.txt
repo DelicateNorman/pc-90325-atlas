@@ -1,0 +1,19 @@
+python3 -B one/check1.py
+0 127 86 24
+1 93 85 0
+2 116 90 19
+3 150 96 0
+554 {'edges': 486, 'outside estimates': 92, 'pairs': 30610, 'ratio tests': 15, 'rays': 251, 'scalar': 62, 'shifts': 357, 'sos': 62, 'special': 43, 'terms': 159}
+
+python3 -B one/audit1.py
+{'adjacencies checked': 1250, 'edges': 486, 'exceptions': 43, 'interpolation': 2520, 'maxima': 368, 'minors': 8, 'outside': 92, 'pairs': 30610, 'square tests': 62, 'terms': 159}
+
+python3 -B one/rates.py
+full arc counts (1474560, 1671, 46)
+exclusive arcs [[(0, 1)], [(7, 6)], [(2, 6)], [(7, 4)], [(2, 4)]]
+threshold (4, 1, 1, 7, 1) 0
+threshold (4, 1, 1, 8, 1) -1/702
+rate controls 435 {'0': 9, '1': 16, '2': 8, '3': 2, 'common': 400}
+
+python3 -B one/controls.py
+rejected 44 {'AM-GM': 2, 'P44': 1, 'base': 1, 'budget': 1, 'denominator': 1, 'discriminant': 1, 'division': 1, 'empty': 1, 'exponent': 1, 'form indices': 3, 'independence': 3, 'integer vector': 3, 'leading': 1, 'ratio': 1, 'ratio data': 2, 'remainder': 2, 'shift': 12, 'small list': 1, 'symmetry': 3, 'vanishing': 3}
