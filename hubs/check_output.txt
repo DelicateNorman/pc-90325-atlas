@@ -1,0 +1,23 @@
+python3 -B hubs/hubs.py
+local 24 12 44 {'coefficients': 7947, 'inequalities': 192, 'variance': 6}
+triangle identities 13
+(1, 3, 3, 6) 2 52 1694 -8448 5483016
+(1, 3, 6, 6) 3 82 4488 -450 122850
+(1, 2, 5, 5) 4 76 3875 -12408 4162158
+(1, 3, 5, 6) 5 82 5362 -45 65520
+(1, 2, 3, 5) 6 51 2595 -28896 7281792
+(1, 1, 3, 6) 7 76 3927 -2100 469224
+(1, 1, 2, 5) 8 52 2782 -33792 3902976
+(1, 2, 5, 6) 11 101 9923 -30 7200
+(1, 2, 3, 4) 12 82 8918 -42 12600
+(1, 1, 2, 6) 13 82 8065 -216 60480
+labelled obstructions 792
+
+python3 -B hubs/audit.py
+odds checks 192
+strict score tables 1664 root comparisons 14976
+families and unique (86924356, 736)
+
+python3 -B hubs/controls.py
+exact networks 45 [((0, 0), 39), ((0, 1), 2), ((1, 0), 4)]
+mutations 50 [('evaluation', 10), ('rates', 10), ('separation', 20), ('tree mass', 10)]

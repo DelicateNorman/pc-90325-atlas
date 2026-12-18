@@ -2,7 +2,9 @@
 
 Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), solvers, 50% each: supervision and computing resources.
 
-**New result.** [Fourteen-page proof](five/proof.pdf) · [Full reproduction instructions](five/README.md) · [Integer verifier](five/check5.py) · [Output](five/check_output.txt). The last Wagner test, **557**, is proved. At any size and arc cycle rank at most five, every fixed drive has a law over simultaneously exposed families. Theorem 2 also allows any number of blocks in the underlying simple graph, each with cycle rank at most five or at most six vertices of degree at least three within the block. This includes all six-state networks. The general problem remains open here.
+**Cycle rank five.** [Fourteen-page proof](five/proof.pdf) · [Full reproduction instructions](five/README.md) · [Integer verifier](five/check5.py) · [Output](five/check_output.txt). The last Wagner test, **557**, is proved. At any size and arc cycle rank at most five, every fixed drive has a law over simultaneously exposed families. Theorem 2 also allows any number of blocks in the underlying simple graph, each with cycle rank at most five or at most six vertices of degree at least three within the block. This includes all six-state networks. The general problem remains open here.
+
+**Three hubs, arbitrary size.** [Paper](hubs/proof.pdf) · [Guide](hubs/README.md) · [Output](hubs/check_output.txt). For strong orientations of the complete bipartite graph on three hubs and n peripherals we prove a common law across drives when all peripherals split. With n ≥ 4, a split from one hub and a merge into a different hub give counterexamples to the common-law strengthening. See §§12–13 for two remaining tests. Verify separately with `python3 -B hubs/hubs.py`.
 
 The following papers are successive stages. Shorter lists of outstanding tests supersede longer ones; the last paper above completes the rank-five proof. The separate rate criteria for a law working across drives still apply.
 
