@@ -16,6 +16,10 @@ We cover all 100 previously unresolved types in [Titov's table](https://github.c
 
 [Six-page proof](nine/proof.pdf) · [Guide](nine/README.md) · [Nine graphs and family counts](nine/check_output.txt). The addendum covers four of the 18 types directly. Of the 14 remaining possible subdivision types, five reduce by incoming splits to other members of the list. On each of the final nine tests the exposed and uniquely constructable family sets coincide. Conjecture C through cycle rank five is therefore equivalent to C on these nine graphs. We do not settle all nine. Run `python3 -B nine/check9.py` after the four prerequisite checks.
 
+## Six orientations of the Wagner graph suffice
+
+[Seven-page paper with diagrams](wagner/proof.pdf) · [Guide](wagner/README.md) · [Remaining tests](wagner/check_output.txt). Of the preceding nine, 286, 488 and 534 are now proved. Splitting also gives 349. All six remaining tests have the same undirected graph. C through rank five is equivalent to C on these six. On the three new direct cases we exhibit positive rates where the law cannot be chosen independently of the drive. Run `python3 -B wagner/checkw.py` after the five earlier checks.
+
 ## Required computation
 
 Use Python 3.10 or later, standard library with lzma, from the release root. Tested on Python 3.12.3. Run all three commands:

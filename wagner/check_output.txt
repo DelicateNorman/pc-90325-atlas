@@ -1,0 +1,18 @@
+286 cells 1 common-law gap -1/154000
+488 cells 2 common-law gap -526/28661802015
+534 cells 1 common-law gap -1/154000
+methods {'coefficients': 686, 'direct': 958, 'helpers': 4, 'rays': 1238, 'squares': 280}
+531 01 02 14 15 24 26 30 35 47 56 67 73
+533 01 02 14 15 24 26 30 47 53 56 67 73
+535 01 02 14 15 24 26 30 47 53 65 73 76
+548 01 02 14 15 26 30 42 47 53 65 67 73
+554 01 02 15 24 26 30 37 41 53 65 74 76
+557 01 02 15 24 30 41 47 53 56 62 73 76
+PASS: three direct results, 349 by splitting, six Wagner tests
+
+286 stationary equations -1/154000
+488 stationary equations -526/28661802015
+534 stationary equations -1/154000
+{'extreme slack vectors': 1238, 'maxima': 909, 'minors': 31, 'quadratic evaluations': 1050, 'square tests': 280, 'terms': 686}
+symmetries 16 strong 432 classes 27 test orbit sizes [16, 16, 16, 16, 16, 16]
+negative controls 32
