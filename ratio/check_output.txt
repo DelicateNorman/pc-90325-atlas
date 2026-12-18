@@ -1,0 +1,9 @@
+python3 -B ratio/checkr.py
+535 {'cuts': 3, 'edges': 120, 'pairs': 14520, 'product tests': 46, 'ratio tests': 56, 'rays': 190, 'scalar': 276, 'sos': 147, 'terms': 424}
+python3 -B ratio/auditr.py
+dimension 16 scores 40 edges 120
+{'adjacencies checked': 567, 'maxima': 320, 'minors': 16, 'pairs': 14520, 'products': 46, 'ratios': 56, 'square tests': 141, 'terms': 424}
+python3 -B ratio/identities.py
+simplex grid 1287 positive flows 231 boundary 1056
+python3 -B ratio/controls.py
+rejected 30 {'base list': 2, 'chart cover': 2, 'cross order': 2, 'extra row': 2, 'mixed pair': 2, 'negative coefficient': 3, 'polynomial remainder': 4, 'ratio key': 2, 'ratio pairing': 4, 'rays': 2, 'reduced shifts': 1, 'shift': 2, 'square scale': 2}
