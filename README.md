@@ -10,6 +10,10 @@ Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), solvers, 50% ea
 
 The following papers are successive stages. Shorter lists of outstanding tests supersede longer ones; the last paper above completes the rank-five proof. The separate rate criteria for a law working across drives still apply.
 
+## All merges with a circulating current
+
+[17-page paper](current/proof.pdf) · [Guide](current/README.md) · [Output](current/check_output.txt). A common law exists when the larger of the two core flows on every pair is at most three times the smaller. It also exists at arbitrary core flows when at least two groups each have constant incoming proportions. The factor three is sharp for the local construction; §16 goes beyond it with an exact nine-state example for arbitrary current. Run `python3 -B current/verify.py` and `python3 -B current/orbit.py` separately. General rates remain open here.
+
 ## Uniqueness at three branching vertices and reversible core rates
 
 [Sixteen-page paper](branch/proof.pdf) · [Guide](branch/README.md) · [Integer check](branch/verify.py) · [Output](branch/check_output.txt). At any size, with at most three vertices having multiple successors, all uniquely constructable families are exposed. We count them for all-merge three-hub graphs. We also prove a common law at reversible core rates; see §§11–15 for the precise hypotheses on shared routes. Run `python3 -B branch/verify.py` separately. The all-merge problem at unrestricted rates remains open here.

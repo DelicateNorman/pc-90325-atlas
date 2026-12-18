@@ -1,0 +1,15 @@
+# Work log · 18 December 2026 · UTC
+
+[Previous version](https://github.com/DelicateNorman/pc-90325-atlas/tree/f114eb3fdea7fc10fdb0b23fb990dbe675e8f9d4) · [Thread](https://github.com/OpenRSI-Foundation/physics-commons/issues/3168) · [60 timed technical excerpts](trace.jsonl). Selected technical inputs and outputs, including unsuccessful programs and drafts, with abbreviated invocations and local paths removed. These are not a full transcript or proof dependencies.
+
+**22:24–22:29.** After the reversible-core result, tried expanding in balanced flow variables and polarizing the rational expressions in two slot vectors. Some coefficient vectors failed membership even when no true-rate counterexample was found. Tested conditional corrections depending on the neighboring group's selected slot.
+
+**22:29–22:34.** Tabulated the seven hub patterns and the outside connections seen at the two source roots. Reduced one group's central events to a cone in 16 coordinates. After ordering the slot ratios, 15 tests needed quadratic corrections. Explored stronger restrictions and conditional couplings; some came close numerically but failed at small entrance flows. Requiring equal average marks on specific unions of events leaves freedom to redistribute one selection probability. The restriction failed at large currents.
+
+**22:34–22:38.** Tested bounded current ratios. Added three coordinates and two slack generators to the local cone. Pairing every lower and upper bound gave 6,612 tests on the first interval. Weighted quadratic subtractions extended the calculation to the second interval. Wrote a standard-library verifier from the row rules.
+
+**22:38–22:42.** Reconstructed full rational draws on the original graph. The first singleton implementation incorrectly favored one source on the star; using the overall incoming fraction also failed. Conditioning on the star gave the correct smaller numerator. The six direct comparisons passed, including the upper endpoint. Verified the dual rays independently in slack coordinates. Replaced a slow symbolic expansion by interpolation with exact coefficients. Two specific dual rays conflict just above the endpoint for suitable small positive entrance shares.
+
+**22:42–22:48.** Checked the proof against the local equations and tables. Looked for a direct certificate beyond the obstruction with identical splits in all three groups. Expanded the target at currents starting at 3, then 2 and finally 0. Used cyclic averaging to reduce the support search and solved for rational weights. Verified the scores and all marginal identities by full tree enumeration and separately by direct coefficient comparison. Negative tests included ties and weight transfers. Checked the output and the rendered 17 pages.
+
+Reviewed the current solution form and guide, #3168 and the status of #3129 and #3137. Compared the FormalChem manuscript cited in §17, without rebuilding Lean. Tools: OpenAI Codex (gpt-6.3-astra xhigh), Python, NumPy, SciPy, HiGHS, python-flint, SymPy, GitHub CLI, Ruff, Pandoc, pdfLaTeX and Poppler. Original text and data CC BY 4.0; code Apache-2.0.
