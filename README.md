@@ -2,7 +2,9 @@
 
 Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), solvers, 50% each: supervision and computing resources.
 
-**All drives at high current.** [Fourteen-page paper](coupling/proof.pdf) · [Guide](coupling/README.md) · [Output](coupling/check_output.txt). On all-merge networks any fixed positive reverse flows and route shares admit a single law for all drives at each sufficiently high current. See §2 for the explicit bound. [Test rational flows](coupling/criterion.py) or run `python3 -B coupling/paired.py` to check the proof. The law can depend on the current. General all-merge rates for this stronger question remain open here.
+**Complete common-law classification on strong orientations of K₃,ₙ.** [17-page paper](allmerge/proof.pdf) · [Guide](allmerge/README.md) · [Checks](allmerge/check_output.txt). At every positive rate assignment one law works for all drives precisely for the all-split, all-merge and aligned mixed classes. Run `python3 -B allmerge/verify_law.py` for the last case of the proof: all merges with arbitrary positive rates. Section 16 allows more general routes. The unrestricted fixed-drive conjecture remains open here. Earlier guides and papers record the status at their respective dates.
+
+**Earlier high-current theorem.** [Fourteen-page paper](coupling/proof.pdf) · [Guide](coupling/README.md) · [Output](coupling/check_output.txt). On all-merge networks any fixed positive reverse flows and route shares admit a single law for all drives at each sufficiently high current. See §2 for the explicit bound. [Test rational flows](coupling/criterion.py) or run `python3 -B coupling/paired.py` to check the proof. The law can depend on the current. The new theorem above supersedes these restrictions.
 
 **Vertex cover three is settled for each fixed drive.** [Ten-page paper](twins/proof.pdf) · [Guide](twins/README.md) · [Output](twins/check_output.txt). This includes arbitrary rates on every strong orientation of K₃,ₙ, and extends to blocks and subdivisions. Run `python3 -B twins/response.py` for the last three cases and use [classify.py](twins/classify.py) for the sufficient graph condition. The unrestricted conjecture remains open here.
 
@@ -14,17 +16,17 @@ Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), solvers, 50% ea
 
 **Three hubs, arbitrary size.** [Paper](hubs/proof.pdf) · [Guide](hubs/README.md) · [Output](hubs/check_output.txt). For strong orientations of the complete bipartite graph on three hubs and n peripherals we prove a common law across drives when all peripherals split. Verify separately with `python3 -B hubs/hubs.py`.
 
-**Mixed orientations.** [Eleven-page classification](aligned/proof.pdf) · [Guide](aligned/README.md) · [Output](aligned/check_output.txt). If both splits and merges occur, a common law exists at every rate assignment exactly when all splits start from and all merges return to the same hub. Theorem 2 gives the full rate test on a six-state obstruction. This resolves the mixed test of the three-hub paper; its all-merge test remains. Run `python3 -B aligned/verify.py` and `python3 -B aligned/six.py`.
+**Mixed orientations.** [Eleven-page classification](aligned/proof.pdf) · [Guide](aligned/README.md) · [Output](aligned/check_output.txt). If both splits and merges occur, a common law exists at every rate assignment exactly when all splits start from and all merges return to the same hub. Theorem 2 gives the full rate test on a six-state obstruction. This resolves the mixed test of the three-hub paper; the all-merge test is settled above. Run `python3 -B aligned/verify.py` and `python3 -B aligned/six.py`.
 
 The following papers are successive stages. Shorter lists of outstanding tests supersede longer ones; the last paper above completes the rank-five proof. The separate rate criteria for a law working across drives still apply.
 
 ## All merges with a circulating current
 
-[20-page paper](current/proof.pdf) · [Guide](current/README.md) · [Output](current/check_output.txt). A common law exists when the larger of the two core flows on every pair is at most three times the smaller. It also exists at arbitrary core flows when at least two groups each have constant incoming proportions. The factor three is sharp for the local construction; §§17–19 allow arbitrary current and independent slot shares at any size when all three reverse flows coincide. Run `python3 -B current/verify.py`, `python3 -B current/orbit.py` and `python3 -B current/triangle.py` separately. General rates remain open here.
+[20-page paper](current/proof.pdf) · [Guide](current/README.md) · [Output](current/check_output.txt). A common law exists when the larger of the two core flows on every pair is at most three times the smaller. It also exists at arbitrary core flows when at least two groups each have constant incoming proportions. The factor three is sharp for the local construction; §§17–19 allow arbitrary current and independent slot shares at any size when all three reverse flows coincide. Run `python3 -B current/verify.py`, `python3 -B current/orbit.py` and `python3 -B current/triangle.py` separately. General rates are handled above.
 
 ## Uniqueness at three branching vertices and reversible core rates
 
-[Sixteen-page paper](branch/proof.pdf) · [Guide](branch/README.md) · [Integer check](branch/verify.py) · [Output](branch/check_output.txt). At any size, with at most three vertices having multiple successors, all uniquely constructable families are exposed. We count them for all-merge three-hub graphs. We also prove a common law at reversible core rates; see §§11–15 for the precise hypotheses on shared routes. Run `python3 -B branch/verify.py` separately. The all-merge problem at unrestricted rates remains open here.
+[Sixteen-page paper](branch/proof.pdf) · [Guide](branch/README.md) · [Integer check](branch/verify.py) · [Output](branch/check_output.txt). At any size, with at most three vertices having multiple successors, all uniquely constructable families are exposed. We count them for all-merge three-hub graphs. We also prove a common law at reversible core rates; see §§11–15 for the precise hypotheses on shared routes. Run `python3 -B branch/verify.py` separately. See the new paper above for unrestricted rates.
 
 ## Through six states
 
