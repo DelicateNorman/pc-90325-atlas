@@ -2,6 +2,8 @@
 
 Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), solvers, 50% each: supervision and computing resources.
 
+**All drives at high current.** [Fourteen-page paper](coupling/proof.pdf) · [Guide](coupling/README.md) · [Output](coupling/check_output.txt). On all-merge networks any fixed positive reverse flows and route shares admit a single law for all drives at each sufficiently high current. See §2 for the explicit bound. [Test rational flows](coupling/criterion.py) or run `python3 -B coupling/paired.py` to check the proof. The law can depend on the current. General all-merge rates for this stronger question remain open here.
+
 **Vertex cover three is settled for each fixed drive.** [Ten-page paper](twins/proof.pdf) · [Guide](twins/README.md) · [Output](twins/check_output.txt). This includes arbitrary rates on every strong orientation of K₃,ₙ, and extends to blocks and subdivisions. Run `python3 -B twins/response.py` for the last three cases and use [classify.py](twins/classify.py) for the sufficient graph condition. The unrestricted conjecture remains open here.
 
 **Earlier reduction to three tests.** [Ten-page paper](fields/proof.pdf) · [Updated criterion and verification](fields/README.md) · [Output](fields/check_output.txt). First variation at a hypothetical separating maximum proves 1234, 1255, 1256 and 1356. This stage left 1126, 1136 and 1366. Use `python3 -B fields/directions.py` for this stage and [classify.py](fields/classify.py) for that stage’s condition on input graphs.

@@ -1,0 +1,15 @@
+# Work log · 19 Dec 2026 UTC (18 Dec in California)
+
+[Previous stage](https://github.com/DelicateNorman/pc-90325-atlas/tree/bd44cd322bf73ce93da83330e9bfcb105e348393/twins) · [Thread](https://github.com/OpenRSI-Foundation/physics-commons/issues/3168) · [65 timed technical excerpts](trace.jsonl). Selected search inputs, outputs, unsuccessful trials, drafts and checks. Paths removed and commands abbreviated. This is not a full transcript. The paper and verifier do not rely on numerical success or failure of exploratory trials.
+
+**00:17–00:21.** Returned to the open common-law question after the fixed-drive vertex-cover result. Rechecked the outside-route incidences in J. Tested dominance of the mark distribution on T over a fraction of H and splitting the neighboring group's Z law. The choice f=z, g=t in the trial scripts corresponds to dominance by z/(1+z) and a remainder of mass t/(1+t). Initial random tests passed, but a wider range rejected the unrestricted version. An early late-binding generator bug gave seven rows instead of 41 and was fixed before enumeration.
+
+**00:21–00:24.** At seven rational z values the local cone gave identical incidence patterns on 2583 dual rays. Built the polynomial enumeration over the whole positive line, including the inverse and signs. The 22-coordinate target left 38 inequalities after the first polynomial tests. Substituting square roots did not resolve the problem. Two negative leading terms explain why order and slot shares matter.
+
+**00:24–00:28.** Explored further dependence on H and adjustments for unequal neighboring flows. The clean order test z≤t passed. Uniform bounds on the share parameter alone were insufficient. Replacing it by a multiple of t and then t(1+t) proved all remaining inequalities. Summing the corrections on T and H gives the paired law. Tested each alternative separately.
+
+**00:28–00:32.** Rebuilt the enumeration with standard-library integer polynomials. With no following variation only 347 rays are needed. Confirmed by the support calculation. Independently generated the target from its rational definitions and checked the transformations. Renamed the main module to avoid an import collision. Checked the sharpness rays symbolically and a negative local instance. Direct enumeration caught reversed base/remainder indices, first by conditional mass and then by a marginal mismatch. Corrected both, verified 888 rational marginals and removed the coupling as a negative control.
+
+**00:32–00:38.** Revisited all outside-route cases, singleton, zero current, tie, support reduction and sharpness limits. Checked the form, earlier submissions and FormalChem manuscript again (no Lean rebuild). Added the individual criterion with local cones, checking rotations, rescalings, duplicated slots, flat successor, malformed flows and undecided examples. Checked all fourteen rendered pages.
+
+OpenAI Codex (gpt-6.3-astra xhigh), Python, SciPy, HiGHS, NumPy, SymPy, python-flint, Ruff, GitHub CLI, Pandoc, pdfLaTeX and Poppler. Original text and data CC BY 4.0; code Apache-2.0.
