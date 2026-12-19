@@ -1,8 +1,10 @@
-# Stationary Markov response through cycle rank five · PC-90325
+# Stationary Markov response through cycle rank five and at vertex cover three · PC-90325
 
 Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), solvers, 50% each: supervision and computing resources.
 
-**Three tests remain at vertex cover three.** [Ten-page paper](fields/proof.pdf) · [Updated criterion and verification](fields/README.md) · [Output](fields/check_output.txt). First variation at a hypothetical separating maximum proves 1234, 1255, 1256 and 1356. The three remaining tests are 1126, 1136 and 1366. Use `python3 -B fields/directions.py` for the new finite proof and [classify.py](fields/classify.py) for the improved sufficient condition on input graphs.
+**Vertex cover three is settled for each fixed drive.** [Ten-page paper](twins/proof.pdf) · [Guide](twins/README.md) · [Output](twins/check_output.txt). This includes arbitrary rates on every strong orientation of K₃,ₙ, and extends to blocks and subdivisions. Run `python3 -B twins/response.py` for the last three cases and use [classify.py](twins/classify.py) for the sufficient graph condition. The unrestricted conjecture remains open here.
+
+**Earlier reduction to three tests.** [Ten-page paper](fields/proof.pdf) · [Updated criterion and verification](fields/README.md) · [Output](fields/check_output.txt). First variation at a hypothetical separating maximum proves 1234, 1255, 1256 and 1356. This stage left 1126, 1136 and 1366. Use `python3 -B fields/directions.py` for this stage and [classify.py](fields/classify.py) for that stage’s condition on input graphs.
 
 **Earlier reduction to seven tests.** [16-page paper](threecover/proof.pdf) · [Guide](threecover/README.md) · [Output](threecover/check_output.txt). For arbitrary rates the fixed-drive result holds on all-merge networks of any size and on three more mixed classes. Sections 3–8 include blocks and directed paths through degree-two vertices. Run `python3 -B threecover/verify.py` for this step. For laws simultaneous in the drive see the separate results below.
 

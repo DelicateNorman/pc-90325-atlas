@@ -1,0 +1,13 @@
+response.py
+1366 82 420 48 3834 591 110 3314
+1126 82 472 23 1551 323 142 1169
+1136 76 398 17 1128 339 96 1291
+
+trees.py
+1366 2952 591 15120
+1126 4592 323 7245
+1136 2588 339 5355
+
+controls.py
+orientation and subdivision pairs 906
+rejected 2618 {'denominator': 3, 'balance': 12, 'identity': 1341, 'derivative': 6, 'missing monomial': 3, 'mixture': 1253}
