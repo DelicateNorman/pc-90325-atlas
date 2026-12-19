@@ -1,0 +1,20 @@
+python3 -B fork/star.py
+trees, products, totals, unique: [6, 2, 3, 5, 7, 5] 6300 319 31
+rank and facets: 16 62 {'direct': 52, 'paired': 8, 'explicit square': 1, 'Phi': 1}
+negative example: -1/38640
+
+python3 -B fork/audit.py
+full-coordinate slacks checked: 62
+interpolation points, matrix entries: 126 7686
+c, value, negative facets: 21 1/12558 0
+c, value, negative facets: 674/31 0 0
+c, value, negative facets: 22 -1/38640 1
+c, value, negative facets: 1000000 -15499663/161003220005796 1
+invalid targets rejected: 31
+
+python3 -B fork/layers.py
+states, orders, marginals: 7 18 77
+states, orders, marginals: 8 59 104
+states, orders, marginals: 10 270 170
+states, orders, marginals: 9 128 135
+failures omitting insertion lottery: 4
